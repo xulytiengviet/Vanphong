@@ -1,0 +1,11 @@
+exclude:
+  - server.cjs
+  - test.cjs
+  - KHOI-DONG.cmd
+  - README.md
+  - data
+  - runtime
+  - "*.sqlite*"
+  - "*.csv"
+  - "*.zip"
+  - "*.pdf"
