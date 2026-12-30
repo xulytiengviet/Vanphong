@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 370" fill="none">
+<defs>
+<pattern id="plots" patternUnits="userSpaceOnUse" width="124" height="76" patternTransform="matrix(1 .32 -1 .39 300 280)"><path stroke="#9dc0dc" d="M0 0H124V76H0ZM32 0V76M66 0V76M92 0V76M0 70H124"/></pattern>
+<g id="column" fill="#10335a"><path d="M-9 0H9V5H7L9 93H12V100H-12V93H-9L-7 5H-9Z"/><path d="M-7 5H7M-8 92H8M-4 11L-5 87M0 11V87M4 11L5 87"/></g>
+<g id="win"><path d="M0 0h18v29H0zM0 9h18M9 0v29M-3 33h24"/></g>
+<g id="wing" fill="#11365d"><path d="M58 177h134v103H58zM51 168h141v9H51zM58 168l22-15h112v15M58 221h134M58 225h134M52 280h140v6H52z"/><use href="#win" x="70" y="183"/><use href="#win" x="107" y="183"/><use href="#win" x="144" y="183"/><use href="#win" x="70" y="233"/><use href="#win" x="107" y="233"/><use href="#win" x="144" y="233"/></g>
+</defs>
+<circle cx="300" cy="190" r="159" fill="#174471"/><g stroke="#85accd" opacity=".5"><circle cx="300" cy="190" r="174" stroke-dasharray="1 6"/><path d="M14 286H586M97 93H223M392 62H543M410 67H476M56 124H133M463 121H596M93 87H143"/></g>
+<path d="M0 286H600V370H0Z" fill="url(#plots)" opacity=".45"/>
+<g stroke="#9dc0dc" stroke-width="1.6" stroke-linejoin="round"><use href="#wing"/><use href="#wing" transform="translate(600) scale(-1 1)"/></g>
+<g stroke="#f0ca80" stroke-width="1.7" stroke-linejoin="round" fill="#0d2e51">
+<path d="M300 91V25M301 27q15-8 30-1t31-1v32q-16 9-31 1t-30 1Z" fill="#c53136" stroke="#fa6666"/><path d="m331 33 2 7 8 1-6 4 2 8-6-5-7 4 3-7-6-5 8 1Z" fill="#ffdc65" stroke="none"/>
+<path d="M178 159H422V279H178Z"/><path d="M154 152 300 85 446 152H154ZM181 146l119-54 119 54ZM166 152H434V165H166Z"/>
+<circle cx="300" cy="124" r="14"/><path d="m300 114 3 7 8 1-6 5 1 7-6-4-7 4 2-7-6-5 8-1Z"/>
+<path d="M274 267v-65a26 26 0 0 1 52 0v65ZM274 202H326M300 203V265M274 216H326"/>
+<use href="#column" x="189" y="165"/><use href="#column" x="222" y="165"/><use href="#column" x="255" y="165"/><use href="#column" x="345" y="165"/><use href="#column" x="378" y="165"/><use href="#column" x="411" y="165"/>
+<path d="M173 265H427V272H173ZM166 272H434V279H166ZM159 279H441V286H159ZM152 286H448V293H152Z"/>
+</g></svg>
