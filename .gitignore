@@ -1,0 +1,9 @@
+data/
+*.sqlite*
+*.db
+runtime/node.exe
+*.zip
+*.csv
+*.pdf
+*.log
+.env
