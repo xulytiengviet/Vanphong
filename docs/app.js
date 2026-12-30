@@ -1167,13 +1167,13 @@ function fromScan() {
   $("entry").querySelector("p").textContent =
     "Dữ liệu gợi ý từ OCR. Kiểm tra từng trường và chọn thủ tục trước khi lưu.";
 }
-async function scan() {
+async function scan(prepared = false) {
   const file = $("scanFile").files[0],
     canvas = $("scanPreview"),
     msg = $("progress"),
     txt = $("scanText"),
     button = msg.previousElementSibling.querySelector("button");
-  if (!file || file.size > 40 * 1024 * 1024)
+  if (!prepared && (!file || file.size > 40 * 1024 * 1024))
     return (msg.textContent = "Chọn tệp không quá 40 MB.");
   if (txt.value && !confirm("Thay thế nội dung OCR hiện có?")) return;
   let worker, doc, img;
@@ -1184,7 +1184,11 @@ async function scan() {
   try {
     const ctx = canvas.getContext("2d"),
       url = new URL("vendor/", location.href).href;
-    if (/\.pdf$/i.test(file.name)) {
+    if (prepared) {
+      canvas.width = prepared.width;
+      canvas.height = prepared.height;
+      ctx.drawImage(prepared, 0, 0);
+    } else if (/\.pdf$/i.test(file.name)) {
       const pdf = await import("./vendor/pdf.min.mjs");
       pdf.GlobalWorkerOptions.workerSrc = url + "pdf.worker.min.mjs";
       doc = await pdf.getDocument({
