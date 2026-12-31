@@ -12,7 +12,7 @@ const labels = [
     "Quản lý hồ sơ",
     "Quy trình xử lý",
     "Lịch công việc",
-    "OCR & PDF",
+    "Scan AI, OCR & PDF",
     "Báo cáo thống kê",
     "Tài khoản",
     "Hướng dẫn",
@@ -34,7 +34,7 @@ const steps = [
     "Cập nhật địa chính",
     "Trả kết quả",
   ],
-  colors = ["#2063c0", "#ad6108", "#7548bf", "#007885", "#07805c"],
+  colors = ["#a31b28", "#ad6108", "#93462b", "#aa690e", "#07805c"],
   roles = [
     "Bộ phận một cửa",
     "Chuyên viên nghiệp vụ",
@@ -160,8 +160,9 @@ function notify(s) {
   timer = setTimeout(() => (toast.textContent = ""), 3100);
 }
 const logo =
-  '<svg viewBox="0 0 48 52" fill="none" stroke="#f5cc7c" stroke-linejoin="round"><path d="M3 24l13-6 15 6 13-6v24l-13 6-15-6-13 6zM16 18v24m15-18v24M4 34l12-6 15 6 13-6"/><path fill="#f5cc7c" d="M24 31C22 27 13 18 13 13a11 11 0 0 1 22 0q0 5-11 18Z"/><circle cx="24" cy="13" r="5" fill="#0c2646"/></svg>';
+  '<svg viewBox="0 0 48 52" fill="none" stroke="#f5cc7c" stroke-linejoin="round"><path d="M3 24l13-6 15 6 13-6v24l-13 6-15-6-13 6zM16 18v24m15-18v24M4 34l12-6 15 6 13-6"/><path fill="#f5cc7c" d="M24 31C22 27 13 18 13 13a11 11 0 0 1 22 0q0 5-11 18Z"/><circle cx="24" cy="13" r="5" fill="#710e19"/></svg>';
 function render() {
+  window.disposeStudio?.();
   document.body.className = "";
   side.innerHTML =
     '<div class="brand">' +
@@ -218,7 +219,7 @@ function render() {
     (page < 2
       ? btn(fmt(date()), "go(3)", "calendar-days") +
         (state.role === "front"
-          ? btn("Tiếp nhận hồ sơ", "edit()", "plus", "primary")
+          ? btn("Scan AI", "go(4)", "scan-line", "gold") + btn("Tiếp nhận hồ sơ", "edit()", "plus", "primary")
           : btn("Cập nhật", "refresh()", "refresh-cw", "primary"))
       : "") +
     "</div></div>" +
@@ -227,7 +228,7 @@ function render() {
       table,
       processView,
       calendarView,
-      pdfView,
+      () => '<div class="public localStudio" id="landStudio">' + pdfView() + "</div>",
       report,
       settings,
       help,
@@ -238,6 +239,7 @@ function render() {
     "</small>" +
     btn("Làm mới", "refresh()", "refresh-cw", "link") +
     "</footer>";
+  if (page === 4) mountStudio($("landStudio"));
   if ($("list")) draw();
   paint();
 }
@@ -286,7 +288,7 @@ function stats() {
     '<div class="stats">' +
     ["Tổng hồ sơ", "Đang xử lý", "Đã hoàn thành", "Quá hạn"]
       .map((n, i) => {
-        let c = ["#2366cd", "#c87a0a", "#069267", "#d9434b"][i],
+        let c = ["#a31b28", "#c87a0a", "#069267", "#d9434b"][i],
           a = rows.filter([() => true, (r) => !r.done, (r) => r.done, late][i]),
           bins = Array.from(
             { length: 12 },
@@ -333,19 +335,19 @@ function art(i) {
   let sheet =
     '<path fill="white" d="M27 10h31l11 11v43H27Z"/><path d="M58 10v12h11M35 28h19M35 36h23M35 44h18M35 52h13"/>';
   return (
-    '<svg class="art" viewBox="0 0 96 76" stroke="#21446b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="48" cy="41" rx="39" ry="32" fill="#eef4fc" stroke="none"/><path d="M11 65h74M8 33h6m-3-3v6M78 15h6m-3-3v6" stroke="#99b4d4"/>' +
+    '<svg class="art" viewBox="0 0 96 76" stroke="#771223" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="48" cy="41" rx="39" ry="32" fill="#fff1d6" stroke="none"/><path d="M11 65h74M8 33h6m-3-3v6M78 15h6m-3-3v6" stroke="#e3ad8a"/>' +
     [
-      '<path fill="#709fd7" d="M16 61V20h22l6 7h30v34Z"/>' +
+      '<path fill="#be5547" d="M16 61V20h22l6 7h30v34Z"/>' +
         sheet +
         '<path fill="#f5cb76" d="M17 63l7-26h60l-8 26Z"/><path d="M39 46h19"/>',
       sheet +
-        '<circle cx="60" cy="44" r="15" fill="#c8e3ff"/><path d="M52 42q2-7 9-7" stroke="white" stroke-width="3"/><path fill="#f5c268" d="M68 56l5-5 13 12-5 5Z"/>',
+        '<circle cx="60" cy="44" r="15" fill="#ffe7bb"/><path d="M52 42q2-7 9-7" stroke="white" stroke-width="3"/><path fill="#f5c268" d="M68 56l5-5 13 12-5 5Z"/>',
       sheet +
-        '<path d="M37 54l4-12 26-28 9 8-27 28Z" fill="#f4c772"/><path d="M41 42l8 8m13-30 9 8M37 54l6-2"/><circle cx="68" cy="54" r="13" fill="#417ac0"/><path d="M62 54l4 4 8-9" stroke="white"/>',
-      '<path d="M15 27l22-9 21 9 22-9v39l-22 9-21-9-22 9Z" fill="#c6defb"/><path d="M37 18v39m21-30v39M16 47l21-10 21 10 21-10M26 23v19m42 1v18"/><path fill="#ffcd72" d="M49 44Q34 27 34 20a15 15 0 0 1 30 0q0 7-15 24Z"/><circle cx="49" cy="20" r="6" fill="white"/>',
-      '<path d="M18 33h60v30H18z" fill="#82abe0"/>' +
+        '<path d="M37 54l4-12 26-28 9 8-27 28Z" fill="#f4c772"/><path d="M41 42l8 8m13-30 9 8M37 54l6-2"/><circle cx="68" cy="54" r="13" fill="#a82c29"/><path d="M62 54l4 4 8-9" stroke="white"/>',
+      '<path d="M15 27l22-9 21 9 22-9v39l-22 9-21-9-22 9Z" fill="#fbdeb4"/><path d="M37 18v39m21-30v39M16 47l21-10 21 10 21-10M26 23v19m42 1v18"/><path fill="#ffcd72" d="M49 44Q34 27 34 20a15 15 0 0 1 30 0q0 7-15 24Z"/><circle cx="49" cy="20" r="6" fill="white"/>',
+      '<path d="M18 33h60v30H18z" fill="#e49970"/>' +
         sheet +
-        '<path d="M18 34l30 18 30-18v30H18Z" fill="#ffda90"/><path d="M18 64l23-16m37 16L55 48"/><circle cx="49" cy="28" r="12" fill="#4277b8"/><path d="M43 28l4 4 8-9" stroke="white"/>',
+        '<path d="M18 34l30 18 30-18v30H18Z" fill="#ffda90"/><path d="M18 64l23-16m37 16L55 48"/><circle cx="49" cy="28" r="12" fill="#b34334"/><path d="M43 28l4 4 8-9" stroke="white"/>',
     ][i] +
     "</svg>"
   );
@@ -551,6 +553,7 @@ function edit(id) {
       field("Tờ bản đồ", "map", r.map) +
       field("Số thửa", "plot", r.plot) +
       field("Xã / Phường", "area", r.area) +
+      '<label>Diện tích (m²)<input name="surface" maxlength="32" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)*" value="' + esc(r.surface) + '"></label>' +
       field("Hạn xử lý", "due", r.due, "date") +
       "</div>" +
       staffSelect(r) +
@@ -614,6 +617,7 @@ function detail(id) {
       esc(r.map) +
       " · " +
       esc(r.area) +
+      (r.surface ? " · " + esc(r.surface) + " m²" : "") +
       "<br>Tiếp nhận " +
       fmt(r.created) +
       " · " +
@@ -766,6 +770,7 @@ function csv() {
           "Thửa",
           "Tờ",
           "Địa bàn",
+          "Diện tích (m²)",
           "Phụ trách",
           "Tiếp nhận",
           "Hạn",
@@ -779,6 +784,7 @@ function csv() {
           r.plot,
           r.map,
           r.area,
+          r.surface || "",
           r.owner,
           fmt(r.created),
           fmt(r.due),
@@ -918,6 +924,7 @@ async function write(a, b) {
   }
 }
 function lock() {
+  window.disposeStudio?.();
   session = "";
   state = {};
   rows = [];
@@ -998,7 +1005,7 @@ function settings() {
     '<section class="panel pad"><div class="head"><h2>' +
     esc(state.user) +
     "</h2>" +
-    badge(roleNames[state.role], "#225999") +
+    badge(roleNames[state.role], "#941728") +
     '</div><div class="tools">' +
     btn("Đổi mật khẩu", "changePass()", "key-round") +
     btn("Đăng xuất", "logout()", "log-out") +
@@ -1152,20 +1159,30 @@ function exportText() {
   download("\ufeff" + $("scanText").value, "VanBan-OCR.txt");
 }
 function fromScan() {
-  const txt = $("scanText").value;
-  if (!txt.trim()) return notify("Chưa có văn bản");
+  if (state.role !== "front" || !$("scanText")) return;
+  const text = $("scanText").value;
+  if (!text.trim()) return notify("Chưa có văn bản");
+  const { fields, conflicts } = extractLandFields(text, types);
   edit();
-  if (!dlg.open) return;
-  const f = $("entry").elements;
-  for (let [k, re] of Object.entries({
-    plot: /thửa đ[ấốâaơ]t số\s*[:.]?\s*(\d+)/i,
-    map: /tờ b[ảỏa]n đồ số\s*[:.]?\s*(\d+)/i,
-    name: /(?:họ v[àòờa] tên|người nộp)\s*:\s*([^\n,;]{2,80})/i,
-    area: /(?:xã|phường)\s*:?\s+([^\n,;]{2,60})/i,
-  }))
-    f[k].value = txt.match(re)?.[1]?.trim() || "";
-  $("entry").querySelector("p").textContent =
-    "Dữ liệu gợi ý từ OCR. Kiểm tra từng trường và chọn thủ tục trước khi lưu.";
+  const form = $("entry");
+  if (!dlg.open || !form) return;
+  const f = form.elements;
+  f.type.add(new Option("Chọn thủ tục", ""), 0);
+  f.type.required = true;
+  f.type.value = "";
+  for (const [key, value] of Object.entries(fields)) {
+    f.namedItem(key).value = value;
+    f.namedItem(key).classList.add("suggested");
+  }
+  const note = form.querySelector("p");
+  note.textContent = "OCR gợi ý " + Object.keys(fields).length +
+    " trường màu vàng. Đối chiếu bản gốc trước khi lưu vào máy." +
+    (conflicts.length ? " Có nhiều giá trị khác nhau. Hãy nhập thủ công các trường còn trống." : "");
+  const review = document.createElement("details");
+  review.innerHTML = "<summary>Xem nội dung OCR để đối chiếu</summary><pre></pre>";
+  review.querySelector("pre").textContent = text;
+  note.after(review);
+  form.querySelector("button").textContent = "Lưu hồ sơ vào máy";
 }
 async function scan(prepared = false) {
   const file = $("scanFile").files[0],
@@ -1232,6 +1249,7 @@ async function scan(prepared = false) {
       },
     });
     let { data } = await worker.recognize(canvas);
+    if (!txt.isConnected) return;
     txt.value = txt.original = data.text.trim();
     msg.textContent = txt.value
       ? "Đã nhận dạng " +
@@ -1240,6 +1258,8 @@ async function scan(prepared = false) {
         data.confidence +
         "%"
       : "Chưa nhận dạng được chữ. Thử ảnh khác rõ hơn.";
+    if (txt.value && state.role === "front" && !dlg.open && !$("recognition")?.hidden)
+      fromScan();
   } catch (e) {
     msg.textContent = e.message.startsWith("Tài liệu có")
       ? e.message

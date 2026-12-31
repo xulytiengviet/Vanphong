@@ -1,10 +1,12 @@
-if (!isLocal) {
+function mountStudio(root) {
+  const lifecycle = new AbortController();
+  const intake = isLocal && state.role === 'front';
   const action = (id, name, glyph, cls='') =>
     `<button id="${id}" class="${cls}" title="${name}" aria-label="${name}">${icon(glyph)}<span>${name}</span></button>`;
   const slider = (id, label, value) => `<label for="${id}">${label}<output id="${id}Val">${value}%</output></label>
     <input type="range" id="${id}" value="${value}">`;
-  const tools = $('main').querySelectorAll('section');
-  $('main').innerHTML = `
+  const tools = root.querySelectorAll('section');
+  root.innerHTML = `
     <div class="mast"><div class="row">
       <strong>${icon('scan-line')} Văn phòng</strong>
       <nav>${action('studio','Scan tài liệu','scan','active')}${action('ocr','OCR tiếng Việt','scan-text')}${action('pdf','Công cụ PDF','files')}</nav>
@@ -12,7 +14,7 @@ if (!isLocal) {
     </div></div>
     <div class="wrap">
     <div id="workspace">
-      <div class="intro"><div><h1>Scan tài liệu</h1><p>Khử bóng, làm trắng nền và xuất bản scan rõ nét.</p></div>
+      <div class="intro"><div><h1>Scan tài liệu</h1><p>${intake?'Chọn ảnh, điều chỉnh rồi nhấn “OCR và điền hồ sơ”.':'Khử bóng, làm trắng nền và xuất bản scan rõ nét.'}</p></div>
       <div class="actions">${action('camera','Chụp ảnh','camera','outline')}${action('upload','Chọn ảnh','upload','primary')}</div></div>
       <input type="file" hidden id="photo" accept="image/jpeg,image/png,image/webp">
       <input type="file" hidden id="snap" accept="image/*" capture="environment">
@@ -34,14 +36,14 @@ if (!isLocal) {
         ${slider('power','Khử bóng',100)}${slider('white','Làm trắng nền',75)}
         <div id="info" role="status"></div>
         <div class="exports">${action('png','Tải PNG','download','primary')}${action('savePdf','Tải PDF','file-down','outline')}</div>
-        ${action('read','Nhận dạng chữ (OCR)','scan-text')}
+        ${action('read',intake?'OCR và điền hồ sơ':'Nhận dạng chữ (OCR)','scan-text')}
       </section></div>
     </div>
     <div id="recognition" hidden></div><div id="pdfTools" hidden></div>
     <div class="privacy">${icon('shield-check')} Tài liệu được xử lý ngay trên thiết bị của bạn.</div>
     </div>`;
-  $('recognition').append(tools[1]);
-  $('pdfTools').append(tools[2]);
+  $('recognition').append(tools[isLocal?0:1]);
+  $('pdfTools').append(tools[isLocal?1:2]);
   paint();
   for(const id of ['studio','ocr','pdf']) $(id).onclick=()=>{
     ['workspace','recognition','pdfTools'].forEach((panel,i)=>{
@@ -53,7 +55,7 @@ if (!isLocal) {
     if(id==='studio') fit();
   };
   $('help').onclick=()=>pop('Hướng dẫn scan',`<div class="stack"><p>Chụp thẳng, lấy sát mép giấy hoặc kéo ảnh JPG, PNG, WebP tối đa 30 MB vào vùng xem trước. Bạn cũng có thể dán ảnh bằng Ctrl + V.</p>
-  <p>Kéo vạch giữa để đối chiếu. Lần đầu dùng AI Clean cần mạng để tải mô hình. Khi AI không khả dụng, bộ lọc nhanh sẽ thay thế. Giảm mức làm trắng nếu mực nhạt. Luôn giữ bản gốc.</p>
+  <p>Kéo vạch giữa để đối chiếu. ${isLocal?'Mô hình AI và OCR chạy từ máy cá nhân.':'Lần đầu dùng AI Clean cần mạng để tải mô hình.'} Khi AI không khả dụng, bộ lọc nhanh sẽ thay thế. Giảm mức làm trắng nếu mực nhạt. Luôn giữ bản gốc.</p>
   <p>Tải bản đã xử lý hoặc chọn nhận dạng chữ. OCR cũng đọc từng trang PDF. Quản lý hồ sơ và đăng nhập sử dụng bộ cài trên máy cá nhân.</p>
   <p><a href="https://github.com/xulytiengviet/lamdep">lamdep</a> · <a href="https://github.com/nccong85/illum-deshadow">illum-deshadow by Nguyen Chi Cong</a> · Trọng số CC BY-SA 4.0 · Mã Apache-2.0</p></div>`);
   const src=$('source'), out=$('result'), stage=$('stage'), info=$('info');
@@ -69,7 +71,16 @@ if (!isLocal) {
     $('divider').style.left=pos+'%';
     src.style.clipPath='inset(0 '+Math.max(0,(src.clientWidth/2+(50-pos)*stage.clientWidth/100))+'px 0 0)';
   }
-  new ResizeObserver(fit).observe(stage);
+  const resize = new ResizeObserver(fit);
+  resize.observe(stage);
+  window.disposeStudio = () => {
+    ++generation;
+    lifecycle.abort();
+    resize.disconnect();
+    stop();
+    document.body.classList.remove('expanded');
+    window.disposeStudio = null;
+  };
   $('split').oninput=compare;
   $('expand').onclick=()=>{
     const full=document.body.classList.toggle('expanded');
@@ -78,7 +89,7 @@ if (!isLocal) {
     $('expand').innerHTML=icon(full?'minimize':'maximize');
     paint();
   };
-  document.addEventListener('keydown',e=>{if(e.key==='Escape' && document.body.classList.contains('expanded')) $('expand').click()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && document.body.classList.contains('expanded')) $('expand').click()},{signal:lifecycle.signal});
   function lock(value){
     for(const id of ['png','savePdf','read']) $(id).disabled=value;
   }
@@ -141,12 +152,12 @@ if (!isLocal) {
     try{
       let image;
       if(!worker){
-        worker=new Worker('/lamdep/studio/worker.js');
+        worker=new Worker(isLocal ? 'vendor/worker.js' : '/lamdep/studio/worker.js');
         worker.onerror=fail;
         worker.onmessage=({data})=>{
           clearTimeout(timer);
           busy=false;
-          if(data.error || data.pixels?.length!==src.width*src.height*4) return fail();
+          if(data.error) console.warn(data.error); if(data.error || data.pixels?.length!==src.width*src.height*4) return fail();
           if(pending){pending=false;update();return}
           render(data.pixels,false);
         };
@@ -215,11 +226,13 @@ if (!isLocal) {
   for(const id of ['photo','snap']) $(id).onchange=e=>{openPhoto(e.target.files[0]);e.target.value=''};
   stage.ondragover=e=>e.preventDefault();
   stage.ondrop=e=>{e.preventDefault();openPhoto(e.dataTransfer.files[0])};
-  document.addEventListener('paste',e=>{if(!$('workspace').hidden)openPhoto(e.clipboardData.files[0])});
+  document.addEventListener('paste',e=>{if(!dlg.open && !$('workspace').hidden)openPhoto(e.clipboardData.files[0])},{signal:lifecycle.signal});
   $('read').onclick=async()=>{
+    if (document.body.classList.contains('expanded')) $('expand').click();
     $('ocr').click();
     if(!$('progress').previousElementSibling.querySelector('button').disabled){
       $('scanFile').value='';
+      $('recognition').scrollIntoView({block:'start'});
       await scan(out);
     }
   };
@@ -276,4 +289,7 @@ if (!isLocal) {
     refresh();
   }
   example();
+  $('studio').click();
 }
+
+if (!isLocal) mountStudio($('main'));

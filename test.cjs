@@ -4,6 +4,24 @@ const { spawn } = require("node:child_process"),
   assert = require("node:assert/strict"),
   { once } = require("node:events"),
   { DatabaseSync } = require("node:sqlite");
+const extract = require("./docs/ocr-fields.js");
+const procedures = ["Tách thửa đất"];
+const example = extract(`CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Họ và tên: Nguyễn Thị Phương
+Thửa đất số: 128A   Tờ bản đồ số: 05
+Phường: Bình An, Quận 2
+Diện tích: 245,0 m²
+Thủ tục: Tách thửa đất`, procedures);
+assert.deepEqual(example.fields, {
+  name: "Nguyễn Thị Phương", plot: "128A", map: "05", area: "Bình An",
+  surface: "245,0", type: procedures[0],
+});
+assert.deepEqual(extract("So thua: 21/2; So to: 09").fields, {plot:"21/2", map:"09"});
+for (const text of ["Thửa 12, 13", "Thửa 12\nThửa 13", "Thửa 12 và 13"]) {
+  assert.deepEqual(extract(text + "\nTờ bản đồ số 12\nDiện tích 300 m2").fields, {});
+}
+assert.deepEqual(extract("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM").fields, {});
+assert.equal(extract("Diện tích: 245,0 m^").fields.surface, "245,0");
 const tmp = fs.mkdtempSync(
   require("node:path").join(require("node:os").tmpdir(), "vp-test-"),
 );
@@ -53,12 +71,15 @@ async function test() {
     name: "Mẫu",
     area: "A",
     plot: "124",
+    surface: "245,0",
     map: "21",
     type: "Tách thửa đất",
     due: "2027-02-03",
     ownerId: 3,
   });
   assert.equal((await send("other", "list")).records.length, 0);
+  assert.equal((await send("front","list")).records[0].surface,"245,0");
+  await send("expert", "create", {}, 403);
   let v = 1;
   const move = (role, d = 1, expected = 200) =>
     send(

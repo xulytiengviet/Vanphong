@@ -2,16 +2,16 @@
   box-sizing: border-box;
 }
 :root {
-  --nav: #0c2646;
-  --blue: #155bb1;
-  --line: #e1e7ef;
-  --muted: #596e85;
+  --nav: #690e19;
+  --blue: #a41421;
+  --line: #ebded1;
+  --muted: #725c53;
   --side: 245px;
 }
 body {
   margin: 0;
-  background: #f4f7fb;
-  color: #112945;
+  background: #fbf7f1;
+  color: #392320;
   font:
     14px/1.55 "Be Vietnam Pro",
     Arial,
@@ -42,7 +42,7 @@ a {
 }
 button:hover,
 a:hover {
-  background: #edf4fc;
+  background: #fff0cb;
   color: var(--blue);
 }
 svg {
@@ -56,7 +56,7 @@ aside {
   inset: 0 auto 0 0;
   width: var(--side);
   background: var(--nav);
-  color: #dae4f2;
+  color: #fff5e5;
   display: flex;
   flex-direction: column;
   padding: 0 14px 18px;
@@ -100,14 +100,14 @@ aside a:hover {
 aside label {
   font-size: 11px;
   font-weight: 600;
-  color: #9badc5;
+  color: #f4c984;
   letter-spacing: 1.5px;
   margin: 26px 15px 8px;
 }
 .active,
 .active:hover {
   color: white;
-  background: #21466e;
+  background: #a22128;
   box-shadow: inset 3px 0 #efc36e;
 }
 .active svg {
@@ -117,7 +117,7 @@ aside label {
   flex: 1;
   min-height: 32px;
   background:
-    linear-gradient(transparent, #0c264600),
+    linear-gradient(transparent, #690e1900),
     url(map.svg) center bottom/100% auto no-repeat;
 }
 header,
@@ -140,7 +140,7 @@ header {
 }
 .search {
   border: 1px solid var(--line);
-  background: #f7f9fc;
+  background: #fffaf3;
   padding: 0 12px;
   border-radius: 9px;
   width: min(42vw, 510px);
@@ -156,7 +156,7 @@ header {
   outline: 0;
 }
 .search:focus-within {
-  border-color: #598fce;
+  border-color: #b87426;
 }
 kbd {
   background: white;
@@ -177,8 +177,8 @@ kbd {
   width: 39px;
   height: 39px;
   border-radius: 50%;
-  background: #dceafc;
-  color: #184887;
+  background: #ffe6a2;
+  color: #871422;
   font-weight: 600;
   flex: none;
 }
@@ -231,18 +231,18 @@ h3 {
 }
 .primary,
 .primary:hover {
-  background: #144f97;
+  background: #a71221;
   color: white;
   padding: 12px 18px;
 }
 .primary:hover {
-  background: #0c3971;
+  background: #800d1a;
 }
 .outline,
 input,
 select,
 textarea {
-  border: 1px solid #d6dee9;
+  border: 1px solid #e3d4c7;
   background: white;
   border-radius: 8px;
   padding: 9px 12px;
@@ -278,7 +278,7 @@ select {
   overflow: hidden;
 }
 .stat div {
-  color: #415570;
+  color: #634437;
   gap: 10px;
 }
 .stat strong {
@@ -341,7 +341,7 @@ select {
   left: calc(50% + 51px);
   width: calc(100% - 102px);
   height: 12px;
-  background: #91a7bf;
+  background: #c59a65;
   clip-path: polygon(0 44%, 90% 44%, 90% 0, 100% 50%, 90% 100%, 90% 56%, 0 56%);
 }
 .pill {
@@ -369,13 +369,13 @@ table {
 }
 th,
 td {
-  border-bottom: 1px solid #e9edf3;
+  border-bottom: 1px solid #eee1d3;
   padding: 14px 12px;
 }
 th {
   font-weight: 500;
-  color: #52647b;
-  background: #f6f8fb;
+  color: #654536;
+  background: #fff5e1;
   font-size: 13px;
 }
 td:first-child,
@@ -390,7 +390,7 @@ tbody tr {
   cursor: pointer;
 }
 tbody tr:hover {
-  background: #f6faff;
+  background: #fff9ea;
 }
 td button {
   padding: 5px;
@@ -443,7 +443,7 @@ form label {
 }
 .note {
   padding: 14px;
-  background: #f3f7fc;
+  background: #fff4d9;
   border-radius: 10px;
   overflow-wrap: anywhere;
 }
@@ -463,7 +463,7 @@ details p {
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  background: #112945;
+  background: #392320;
   color: white;
   border-radius: 10px;
   padding: 12px 18px;
@@ -730,7 +730,7 @@ footer a {
 }
 body.gate {
   padding: 0;
-  background: linear-gradient(125deg, #e3edf8, #f9fbfe 68%);
+  background: linear-gradient(125deg, #f9e2a3, #fff9ef 68%);
   min-height: 100dvh;
   display: grid;
   place-items: center;
@@ -755,7 +755,7 @@ body.gate {
   box-shadow: 0 20px 80px #10294b1a;
 }
 .cover {
-  background: linear-gradient(155deg, #0b2543, #103963);
+  background: linear-gradient(155deg, #660e19, #b92228);
   padding: 38px 38px 0;
   color: white;
   display: flex;
@@ -770,7 +770,7 @@ body.gate {
   margin: 30px 0 14px;
 }
 .cover p {
-  color: #cbdef1;
+  color: #ffeac6;
   line-height: 1.75;
   max-width: 335px;
 }
@@ -884,3 +884,14 @@ textarea {
     min-width: 140px;
   }
 }
+
+h1,h2,h3,.link,.auth strong{color:#8b1420}
+.cover h1,.brand,.active,.active:hover{color:#ffdd82}
+.gold,.gold:hover{color:#76131b;background:#ffdb73;border:1px solid #e7b33a;font-weight:700}
+.gold:hover{background:#ffd050}
+input.suggested,select.suggested{background-color:#fff3ca;border-color:#d4a239}
+#entry details{color:#85121c}
+#entry summary{cursor:pointer;font-weight:600}
+#entry pre{max-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#412920}
+#entry .primary{font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cc8521;outline-offset:2px}

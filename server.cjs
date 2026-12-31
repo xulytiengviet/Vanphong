@@ -140,6 +140,8 @@ function fields(b) {
     "Ngày hẹn không hợp lệ.",
     400,
   );
+  f.surface = str(b.surface || "", 32, true);
+  guard(!f.surface || /^\d+(?:[.,]\d+)*$/.test(f.surface), "Diện tích không hợp lệ.", 400);
   f.note = str(b.note || "", 2000, true);
   return f;
 }
@@ -341,6 +343,8 @@ const mime = {
   css: "text/css",
   svg: "image/svg+xml",
   ttf: "font/ttf",
+  wasm: "application/wasm",
+  tflite: "application/octet-stream",
   traineddata: "application/octet-stream",
 };
 http

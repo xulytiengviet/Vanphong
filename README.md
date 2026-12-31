@@ -30,6 +30,16 @@ Bản mã nguồn không kèm Node.js. Cài Node.js 24.24.0 hoặc bản vá tư
 - Hồ sơ quá hạn nếu chưa hoàn thành và qua ngày hẹn theo giờ Việt Nam. Sắp đến hạn gồm hôm nay và hai ngày lịch tiếp theo. Chờ bổ sung không tự thay đổi ngày hẹn. Không có tính hạn pháp lý tự động, loại trừ ngày nghỉ hoặc tự xác định thẩm quyền.
 - Đây là quy trình tham khảo dùng chung. Đơn vị cần rà soát riêng từng thủ tục, các nhánh xử lý, thời hạn và thẩm quyền. Chức năng phê duyệt chỉ ghi nhận việc đã thực hiện, không ký số, không cấp giấy chứng nhận hay chỉnh lý dữ liệu chính thức.
 
+## Scan AI trên dashboard 2.0
+
+1. Nếu đang dùng bản Windows, hãy sao lưu trong Tài khoản, dừng máy chủ và thay thư mục docs cùng server.cjs từ cùng phiên bản main. Giữ nguyên thư mục data, runtime và KHOI-DONG.cmd của máy. Không chạy hai máy chủ cùng lúc.
+2. Mở KHOI-DONG.cmd, đăng nhập bằng tài khoản Một cửa, chọn Scan AI trên Tổng quan. Lãnh đạo cần tạo ít nhất một chuyên viên đang hoạt động.
+3. Chụp hoặc chọn ảnh tối đa 30 MB. Điều chỉnh khử bóng, làm trắng, xoay và kéo vạch so sánh. Nhấn **OCR và điền hồ sơ**. Nếu trình duyệt không khởi chạy được mô hình, ứng dụng báo đang dùng bộ lọc nhanh. Với PDF, vào OCR tiếng Việt rồi chọn số trang.
+4. Kiểm tra trường màu vàng, sửa các lỗi nhận dạng và bổ sung trường trống. Chọn hạn xử lý theo phiếu hẹn và chuyên viên, nhấn **Lưu hồ sơ vào máy**. Chỉ các trường hồ sơ và nhật ký nghiệp vụ được ghi vào data/vanphong.sqlite. Ảnh gốc và toàn văn OCR không được lưu tự động. Diện tích là trường tùy chọn trong dữ liệu JSON hiện có.
+5. Chức năng điền chỉ dành cho Một cửa. OCR nhận diện theo nhãn trên từng dòng. Họ tên, số tờ, số thửa, địa bàn, diện tích và loại thủ tục cần đối chiếu thủ công. Loại thủ tục chỉ được gợi ý khi khớp tên trong danh mục. Nếu phát hiện xung đột số tờ hoặc thửa, ứng dụng bỏ gợi ý cả nhóm số tờ, thửa và diện tích.
+
+AI Clean trên máy dùng tài nguyên cục bộ tại docs/vendor từ [lamdep](https://github.com/xulytiengviet/lamdep/tree/2d14da0d4c2d41de0c941a64113617468d37929f/studio). [illum-deshadow by Nguyen Chi Cong](https://github.com/nccong85/illum-deshadow) cung cấp mô hình FP16 nguyên bản theo CC BY-SA 4.0 (MODEL-LICENSE). Mã nguồn và LiteRT.js theo Apache-2.0 (LICENSE, NOTICE). Bản web công khai không kết nối với SQLite.
+
 ## OCR và PDF
 
 Chọn ảnh JPG, PNG, WebP hoặc PDF không khóa, tối đa 40 MB cho OCR. Với PDF, chọn số trang rồi nhấn Nhận dạng. Hệ thống đọc từng trang bằng Tesseract.js với mô hình tiếng Việt có sẵn. Không tải tệp lên dịch vụ OCR. Không tự lưu ảnh, PDF hoặc toàn văn OCR trong SQLite.
